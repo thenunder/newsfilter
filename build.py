@@ -259,6 +259,9 @@ def group(items, idf, threshold=0.42):
                 sim = max(sim, 0.9 * similarity(a, union, idf))
             if sim > best_sim:
                 best, best_sim = cid, sim
+        # stop "chaining": a new article must also resemble the story's first article
+        if best is not None and similarity(a, set(clusters[best][0]["tok"]), idf) < threshold * 0.6:
+            best = None
         shared = len(a & unions[best]) if best is not None else 0
         if best is not None and (best_sim >= threshold or (best_sim >= threshold * 0.8 and shared >= 4)):
             clusters[best].append(it)
@@ -376,7 +379,8 @@ def pick_headline(members):
     def central(m):
         toks = set(m["tok"])
         return sum(counts[t] - 1 for t in toks) / (len(toks) or 1)
-    pool = sorted(pool, key=lambda m: (min(sensational_score(m["title"]), 2), -round(central(m), 1),
+    pool = sorted(pool, key=lambda m: (min(sensational_score(m["title"]), 2), len(m["title"].split()) < 5,
+                                       -round(central(m), 1),
                                        -RELIABILITY_WEIGHT.get(m["rel"], 0.3), order.get(m["lean"], 3)))
     return pool[0]
 
@@ -387,7 +391,7 @@ def story_id(members):
 
 
 # ---------------------------------------------------------------- fact checks
-RATING_RE = re.compile(r"\b(false|mostly false|pants on fire|misleading|half true|mostly true|true|"
+RATING_RE = re.compile(r"\b(mostly false|false|pants on fire|misleading|half true|mostly true|"
                        r"lacks context|missing context|unproven|fake|altered|satire|incorrect|no evidence|"
                        r"miscaptioned|mixture|outdated|scam|correct attribution|misattributed)\b", re.I)
 
