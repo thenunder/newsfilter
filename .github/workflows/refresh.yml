@@ -33,8 +33,8 @@ jobs:
         run: python build.py
         env:
           GOOGLE_FACTCHECK_KEY: ${{ secrets.GOOGLE_FACTCHECK_KEY }}
-      - name: Feed health summary
-        run: python -c "import json;d=json.load(open('site/data.json'));h=d['health'];print(sum(x['ok'] for x in h),'of',len(h),'feeds OK;',len(d['stories']),'stories');[print('FAIL',x['outlet'],x['topic'],x['error']) for x in h if not x['ok']]"
+      - name: Feed health and top stories
+        run: python tests/report.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
