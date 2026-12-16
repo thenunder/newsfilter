@@ -161,7 +161,13 @@ def fetch(url, offline_dir=None):
 
 
 def parse_feed(raw, default_outlet, is_google):
-    root = ET.fromstring(raw)
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        # some feeds use undeclared prefixes like <media:content>; rename them so the parser accepts them
+        fixed = re.sub(rb"<(/?)([A-Za-z][\w.-]*):", rb"<\1\2_", raw)
+        fixed = re.sub(rb"\s[A-Za-z][\w.-]*:([A-Za-z][\w.-]*=)", rb" x_\1", fixed)
+        root = ET.fromstring(fixed)
     items = []
     for el in root.iter():
         if local(el.tag) not in ("item", "entry"):
@@ -249,7 +255,7 @@ def group(items, idf, threshold=0.42):
         for cid in cand:
             sim = max(similarity(a, set(m["tok"]), idf) for m in clusters[cid])
             union = unions[cid]
-            if len(a & union) >= 3:  # also compare against everything the story has said so far
+            if len(clusters[cid]) <= 3 and len(a & union) >= 3:  # small stories: compare against all their words too
                 sim = max(sim, 0.9 * similarity(a, union, idf))
             if sim > best_sim:
                 best, best_sim = cid, sim
@@ -293,6 +299,8 @@ def sensational_score(title):
     s += title.count("!")
     s += sum(1 for w in words if len(w) > 3 and w.isupper())
     if title.strip().endswith("?"):
+        s += 1
+    if re.match(r"^\W*(live|watch|breaking|video|listen)\b", title, re.I) or re.search(r"[\U0001F300-\U0001FAFF]", title):
         s += 1
     if re.search(r"\byou won't believe|here's why|what we know|everything you need", title, re.I):
         s += 1
@@ -358,10 +366,18 @@ def score_cluster(members, topic_cfg):
 
 
 def pick_headline(members):
+    """Calmest headline that best represents the whole group, from a reliable outlet."""
     pool = [m for m in members if not m["state"]] or members
     order = {"C": 0, "LC": 1, "RC": 1, "L": 2, "R": 2}
-    pool = sorted(pool, key=lambda m: (sensational_score(m["title"]), -RELIABILITY_WEIGHT.get(m["rel"], 0.3),
-                                       order.get(m["lean"], 3), len(m["title"])))
+    counts = {}
+    for m in pool:
+        for t in set(m["tok"]):
+            counts[t] = counts.get(t, 0) + 1
+    def central(m):
+        toks = set(m["tok"])
+        return sum(counts[t] - 1 for t in toks) / (len(toks) or 1)
+    pool = sorted(pool, key=lambda m: (min(sensational_score(m["title"]), 2), -round(central(m), 1),
+                                       -RELIABILITY_WEIGHT.get(m["rel"], 0.3), order.get(m["lean"], 3)))
     return pool[0]
 
 
@@ -486,7 +502,8 @@ def main():
     stories = []
     for tid, tcfg in topics.items():
         t_items = [i for i in news if i["topic"] == tid]
-        for members in attach_state_media(group(t_items, idf), idf):
+        t_idf = build_idf(t_items)  # words common in this topic (like "ski") count for less here
+        for members in attach_state_media(group(t_items, t_idf), t_idf):
             sc = score_cluster(members, tcfg)
             head = pick_headline(members)
             times = [m["published"] for m in members if m["published"]]

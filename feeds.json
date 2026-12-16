@@ -1,5 +1,5 @@
 {
-  "_about": "Every feed the page reads. 'google_news' adds a Google News search feed for the topic, which brings in many extra outlets. max_age_hours drops old stories. confirm_min is how many reliable outlets a story needs to count as Confirmed (local topics need fewer, because fewer outlets cover them).",
+  "_about": "Every feed the page reads. 'google_news' adds a Google News search feed for the topic, which brings in many extra outlets. max_age_hours drops old stories. confirm_min is how many reliable outlets a story needs to count as Confirmed (local topics need fewer, because fewer outlets cover them). Removed feeds that block automated readers or vanished (Alaska Public Media, Alaska Landmine, Washington Times, TASS, Times of Israel); their stories still arrive through Google News.",
   "topics": [
     {
       "id": "us",
@@ -57,10 +57,6 @@
           "https://nypost.com/politics/feed/"
         ],
         [
-          "The Washington Times",
-          "https://www.washingtontimes.com/rss/headlines/news/politics/"
-        ],
-        [
           "Reason",
           "https://reason.com/feed/"
         ],
@@ -84,10 +80,6 @@
           "https://www.adn.com/arc/outboundfeeds/rss/?outputType=xml"
         ],
         [
-          "Alaska Public Media",
-          "https://alaskapublic.org/news/feed/"
-        ],
-        [
           "Alaska Beacon",
           "https://alaskabeacon.com/feed/"
         ],
@@ -106,10 +98,6 @@
         [
           "Peninsula Clarion",
           "https://www.peninsulaclarion.com/feed/"
-        ],
-        [
-          "Alaska Landmine",
-          "https://www.alaskalandmine.com/feed/"
         ],
         [
           "Must Read Alaska",
@@ -207,20 +195,12 @@
           "https://kyivindependent.com/news-archive/rss/"
         ],
         [
-          "The Times of Israel",
-          "https://www.timesofisrael.com/feed/"
-        ],
-        [
           "Fox News",
           "https://moxie.foxnews.com/google-publisher/world.xml"
         ],
         [
           "RT",
           "https://www.rt.com/rss/news/"
-        ],
-        [
-          "TASS",
-          "https://tass.com/rss/v2.xml"
         ],
         [
           "CGTN",
