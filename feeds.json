@@ -1,0 +1,119 @@
+{
+  "_about": "Every feed the page reads. 'google_news' adds a Google News search feed for the topic, which brings in many extra outlets. max_age_hours drops old stories. confirm_min is how many reliable outlets a story needs to count as Confirmed (local topics need fewer, because fewer outlets cover them).",
+  "topics": [
+    {
+      "id": "us", "name": "US Politics", "max_age_hours": 36, "confirm_min": 3,
+      "google_news": ["US politics", "Congress", "White House"],
+      "feeds": [
+        ["NPR", "https://feeds.npr.org/1014/rss.xml"],
+        ["PBS NewsHour", "https://www.pbs.org/newshour/feeds/rss/politics"],
+        ["The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml"],
+        ["Politico", "https://rss.politico.com/politics-news.xml"],
+        ["The Hill", "https://thehill.com/homenews/feed/"],
+        ["CBS News", "https://www.cbsnews.com/latest/rss/politics"],
+        ["ABC News", "https://abcnews.go.com/abcnews/politicsheadlines"],
+        ["BBC", "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"],
+        ["The Guardian", "https://www.theguardian.com/us-news/us-politics/rss"],
+        ["Fox News", "https://moxie.foxnews.com/google-publisher/politics.xml"],
+        ["New York Post", "https://nypost.com/politics/feed/"],
+        ["The Washington Times", "https://www.washingtontimes.com/rss/headlines/news/politics/"],
+        ["Reason", "https://reason.com/feed/"],
+        ["National Review", "https://www.nationalreview.com/feed/"]
+      ]
+    },
+    {
+      "id": "alaska", "name": "Alaska", "max_age_hours": 72, "confirm_min": 2,
+      "google_news": ["Alaska"],
+      "feeds": [
+        ["Anchorage Daily News", "https://www.adn.com/arc/outboundfeeds/rss/?outputType=xml"],
+        ["Alaska Public Media", "https://alaskapublic.org/feed/"],
+        ["Alaska Beacon", "https://alaskabeacon.com/feed/"],
+        ["KTOO", "https://www.ktoo.org/feed/"],
+        ["Juneau Empire", "https://www.juneauempire.com/feed/"],
+        ["Homer News", "https://www.homernews.com/feed/"],
+        ["Peninsula Clarion", "https://www.peninsulaclarion.com/feed/"],
+        ["Alaska Landmine", "https://www.alaskalandmine.com/feed/"],
+        ["Must Read Alaska", "https://mustreadalaska.com/feed/"],
+        ["Alaska Watchman", "https://alaskawatchman.com/feed/"]
+      ]
+    },
+    {
+      "id": "ski", "name": "Ski Resorts", "max_age_hours": 168, "confirm_min": 1,
+      "google_news": ["ski resort", "Alyeska"],
+      "feeds": [
+        ["Unofficial Networks", "https://unofficialnetworks.com/feed/"],
+        ["SKI Magazine", "https://www.skimag.com/feed/"],
+        ["SnowBrains", "https://snowbrains.com/feed/"],
+        ["Ski Area Management", "https://www.saminfo.com/feed/"]
+      ]
+    },
+    {
+      "id": "world", "name": "World", "max_age_hours": 36, "confirm_min": 3,
+      "google_news": ["world news"],
+      "feeds": [
+        ["BBC", "https://feeds.bbci.co.uk/news/world/rss.xml"],
+        ["NPR", "https://feeds.npr.org/1004/rss.xml"],
+        ["The Guardian", "https://www.theguardian.com/world/rss"],
+        ["The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"],
+        ["The Wall Street Journal", "https://feeds.a.dj.com/rss/RSSWorldNews.xml"],
+        ["DW", "https://rss.dw.com/rdf/rss-en-all"],
+        ["France 24", "https://www.france24.com/en/rss"],
+        ["Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"],
+        ["CBC News", "https://www.cbc.ca/webfeed/rss/rss-world"],
+        ["The Japan Times", "https://www.japantimes.co.jp/feed/"],
+        ["South China Morning Post", "https://www.scmp.com/rss/91/feed"],
+        ["The Kyiv Independent", "https://kyivindependent.com/feed/"],
+        ["The Times of Israel", "https://www.timesofisrael.com/feed/"],
+        ["Fox News", "https://moxie.foxnews.com/google-publisher/world.xml"],
+        ["RT", "https://www.rt.com/rss/news/"],
+        ["TASS", "https://tass.com/rss/v2.xml"],
+        ["CGTN", "https://www.cgtn.com/subscribe/rss/section/world.xml"],
+        ["Global Times", "https://www.globaltimes.cn/rss/outbrain.xml"]
+      ]
+    },
+    {
+      "id": "tech", "name": "AI & Tech", "max_age_hours": 48, "confirm_min": 2,
+      "google_news": ["artificial intelligence"],
+      "feeds": [
+        ["Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"],
+        ["The Verge", "https://www.theverge.com/rss/index.xml"],
+        ["MIT Technology Review", "https://www.technologyreview.com/feed/"],
+        ["TechCrunch", "https://techcrunch.com/feed/"],
+        ["Wired", "https://www.wired.com/feed/rss"],
+        ["IEEE Spectrum", "https://spectrum.ieee.org/feeds/feed.rss"],
+        ["404 Media", "https://www.404media.co/rss/"],
+        ["The Register", "https://www.theregister.com/headlines.atom"],
+        ["Engadget", "https://www.engadget.com/rss.xml"]
+      ]
+    },
+    {
+      "id": "science", "name": "Science & Space", "max_age_hours": 96, "confirm_min": 2,
+      "google_news": ["space launch", "science discovery"],
+      "feeds": [
+        ["NASA", "https://www.nasa.gov/news-release/feed/"],
+        ["ScienceDaily", "https://www.sciencedaily.com/rss/top.xml"],
+        ["SpaceNews", "https://spacenews.com/feed/"],
+        ["Spaceflight Now", "https://spaceflightnow.com/feed/"],
+        ["Space.com", "https://www.space.com/feeds/all"],
+        ["Nature", "https://www.nature.com/nature.rss"],
+        ["Science", "https://www.science.org/rss/news_current.xml"],
+        ["New Scientist", "https://www.newscientist.com/feed/home/"],
+        ["Quanta Magazine", "https://www.quantamagazine.org/feed/"],
+        ["Phys.org", "https://phys.org/rss-feed/"]
+      ]
+    }
+  ],
+  "factcheck_feeds": [
+    ["PolitiFact", "https://www.politifact.com/rss/all/"],
+    ["FactCheck.org", "https://www.factcheck.org/feed/"],
+    ["Snopes", "https://www.snopes.com/feed/"],
+    ["Lead Stories", "https://leadstories.com/atom.xml"],
+    ["Full Fact", "https://fullfact.org/feed/"],
+    ["Science Feedback", "https://science.feedback.org/feed/"]
+  ],
+  "watchdog_feeds": [
+    ["EUvsDisinfo", "https://euvsdisinfo.eu/feed/"],
+    ["NewsGuard Reality Check", "https://www.newsguardrealitycheck.com/feed"],
+    ["DFRLab", "https://dfrlab.org/feed/"]
+  ]
+}

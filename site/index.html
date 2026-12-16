@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11151c">
+<title>News Filter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>News Filter</h1>
+    <span id="updated" class="muted"></span>
+    <button id="claimBtn" class="btn small">Check a claim</button>
+  </div>
+  <nav id="tabs"></nav>
+  <div class="filters">
+    <label><input type="checkbox" id="showSingle"> Show single-source stories</label>
+    <button id="helpBtn" class="link">How the score works</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <details id="health"><summary>Feed health</summary><div id="healthBody"></div></details>
+  <p class="muted">Ratings of outlets are starter values in outlets.json. Edit them any time.</p>
+</footer>
+
+<dialog id="modal">
+  <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+  <div id="modalBody"></div>
+</dialog>
+
+<template id="helpTpl">
+  <h2>How the trust score works</h2>
+  <ol>
+    <li><b>Grouping.</b> Articles about the same event from different outlets are grouped into one story.</li>
+    <li><b>Confirmation.</b> Each outlet adds points by its reliability: high = 1, mostly = 0.75, mixed = 0.35, low = 0.
+      Government-controlled media (RT, TASS, CGTN…) never add points.</li>
+    <li><b>Both sides.</b> Bonus points when left, center and right outlets all report it.</li>
+    <li><b>Status.</b> <span class="badge confirmed">Confirmed</span> = enough reliable outlets
+      (3 for US and world, 2 for Alaska, tech and science, 1 for ski).
+      <span class="badge developing">Developing</span> = some coverage, not enough yet.
+      <span class="badge single">Single source</span> = only one outlet so far (hidden unless you tick the box).</li>
+    <li><b>Order.</b> Stories are ranked by how widely and reliably they are covered, and how fresh they are. Not by clicks or shock value.</li>
+    <li><b>Headline.</b> The calmest headline from the most reliable outlet is shown. Hype words ("slams", "shocking", ALL CAPS, "!") push a headline down.</li>
+    <li><b>Flags.</b> <span class="flag warn">Numbers differ</span> outlets report different figures.
+      <span class="flag bad">Related claim rated…</span> a fact-checker rated a claim connected to this story false or misleading (the story itself may still be accurate).
+      <span class="flag warn">Contested</span> someone involved denies or disputes it.</li>
+  </ol>
+  <p class="muted">High score means "widely confirmed by reliable outlets", not "100% true". Use <b>Check this</b> for a deeper look.</p>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

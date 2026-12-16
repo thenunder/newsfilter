@@ -1,0 +1,50 @@
+name: Refresh news
+
+on:
+  schedule:
+    # GitHub uses UTC. These are 6 AM, 1 PM and 9 PM Alaska time in winter
+    # (one hour later in summer). GitHub can start them a few minutes late.
+    - cron: "0 15 * * *"
+    - cron: "0 22 * * *"
+    - cron: "0 6 * * *"
+  workflow_dispatch: {}   # lets you press "Run workflow" to refresh now
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download feeds and build the page
+        run: python build.py
+        env:
+          GOOGLE_FACTCHECK_KEY: ${{ secrets.GOOGLE_FACTCHECK_KEY }}
+      - name: Feed health summary
+        run: python -c "import json;d=json.load(open('site/data.json'));h=d['health'];print(sum(x['ok'] for x in h),'of',len(h),'feeds OK;',len(d['stories']),'stories');[print('FAIL',x['outlet'],x['topic'],x['error']) for x in h if not x['ok']]"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

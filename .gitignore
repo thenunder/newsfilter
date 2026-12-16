@@ -1,0 +1,7 @@
+config.env
+.venv/
+cache/
+__pycache__/
+site/data.json
+tests/fixtures/
+*.tmp

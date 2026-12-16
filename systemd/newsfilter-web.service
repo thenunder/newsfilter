@@ -1,0 +1,11 @@
+[Unit]
+Description=News Filter web page
+After=network-online.target
+
+[Service]
+WorkingDirectory=__DIR__
+ExecStart=__DIR__/.venv/bin/python __DIR__/serve.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=News Filter: download feeds and rebuild the page
+
+[Service]
+Type=oneshot
+WorkingDirectory=__DIR__
+ExecStart=__DIR__/.venv/bin/python __DIR__/build.py
