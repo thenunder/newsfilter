@@ -39,7 +39,7 @@ IP="$(hostname -I 2>/dev/null | awk '{print $1}')"
 echo "5/5  Done!"
 echo
 echo "   On this PC:     http://localhost:8787"
-echo "   On your phone:  http://${IP:-<this PC's IP>}:8787   (same Wi-Fi)"
+echo "   On your phone:  http://${IP:-PC-IP}:8787   (same Wi-Fi)"
 echo "   Next refreshes: $(systemctl --user list-timers newsfilter-build.timer --no-legend | awk '{print $1, $2, $3}')"
 echo
 echo "   Optional: for the 'Check this' button run   ant auth login   (or add ANTHROPIC_API_KEY to $DEST/config.env)"
